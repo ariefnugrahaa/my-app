@@ -1,0 +1,14 @@
+<div class="cyber-container">
+  <div class="cyber-content">
+    <h1 class="glitch" data-text="CYBER HOME">CYBER HOME</h1>
+    <p class="cyber-text">
+      WELCOME TO THE SYSTEM, {{ currentUser?.username || 'USER' | uppercase }}.
+    </p>
+
+    <div class="card">
+      <h2>STATUS: ONLINE</h2>
+      <p>Connection secured. Token verified.</p>
+      <p *ngIf="isSuperAdmin" class="admin-badge">>> ADMIN PRIVILEGES GRANTED <<< /p>
+    </div>
+  </div>
+</div>

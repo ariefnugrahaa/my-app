@@ -1,0 +1,13 @@
+@if (showLayout()) {
+<div class="layout-container">
+  <app-sidebar class="sidebar-wrapper"></app-sidebar>
+  <main class="main-wrapper">
+    <app-topbar></app-topbar>
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+} @else {
+<router-outlet></router-outlet>
+}

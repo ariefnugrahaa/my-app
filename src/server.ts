@@ -13,6 +13,33 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 /**
+ * Proxy Endpoint to hide the real backend URL/Headers from the client
+ */
+app.get('/api/proxy/users', async (req, res) => {
+  try {
+    // 1. Ambil Token dari Header request client (Browser)
+    const authHeader = req.headers['authorization'];
+
+    // 2. Tembak ke Backend Asli (Server to Server communication)
+    // URL Backend asli tidak akan terlihat di Browser
+    const backendResponse = await fetch('http://localhost:8080/api/admin/users', {
+      method: 'GET',
+      headers: {
+        'Authorization': authHeader as string || '',
+        'Content-Type': 'application/json',
+      },
+    });
+
+    // 3. Kembalikan data ke Browser
+    const data = await backendResponse.json();
+    res.status(backendResponse.status).json(data);
+  } catch (error) {
+    console.error('Proxy Error:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+});
+
+/**
  * Example Express Rest API endpoints can be defined here.
  * Uncomment and define endpoints as necessary.
  *
@@ -41,9 +68,7 @@ app.use(
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
     .catch(next);
 });
 

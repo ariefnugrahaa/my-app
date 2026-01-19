@@ -1,0 +1,38 @@
+<div class="product-container">
+  <h2>Daftar Produk</h2>
+
+  <!-- Search Input -->
+  <div class="search-box">
+    <input
+      type="text"
+      [ngModel]="searchQuery()"
+      (ngModelChange)="onSearchChange($event)"
+      placeholder="Cari produk..."
+      class="search-input"
+    />
+    <p>
+      Total Stok Tersedia: <strong>{{ totalStock() }}</strong>
+    </p>
+  </div>
+
+  <!-- Product List -->
+  <div class="grid-container">
+    <div *ngFor="let product of filteredProducts()" class="card">
+      <h3>{{ product.name }}</h3>
+      <p class="category">{{ product.category }}</p>
+      <p class="price">{{ formatPrice(product.price) }}</p>
+
+      <!-- Conditional Styling based on stock -->
+      <p [class.out-of-stock]="product.stock === 0" class="stock">Stok: {{ product.stock }}</p>
+
+      <button (click)="addToCart(product)" [disabled]="product.stock === 0" class="btn-buy">
+        {{ product.stock > 0 ? 'Beli Sekarang' : 'Habis' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredProducts().length === 0" class="empty-state">
+    <p>Tidak ada produk yang ditemukan.</p>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<aside class="sidebar">
+    <div class="logo-container">
+        <h2 class="logo-text">NEO<span class="highlight">X</span></h2>
+    </div>
+
+    <nav class="nav-menu">
+        <ul>
+            <li *ngFor="let item of filteredMenuItems">
+                <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                    class="nav-link">
+                    <i [class]="item.icon"></i>
+                    <span class="link-text">{{ item.label }}</span>
+                    <div class="glow-effect"></div>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <div class="details">
+                <span class="role-badge" *ngFor="let role of userRoles">{{ role }}</span>
+            </div>
+        </div>
+    </div>
+</aside>

@@ -1,0 +1,41 @@
+<div class="users-container">
+    <button class="back-btn" routerLink="/home">
+        << RETURN TO DASHBOARD</button>
+
+            <h1 class="header-glitch">SYSTEM USERS DATABASE</h1>
+
+            @if (isLoading()) {
+            <div class="loading-text">>> LOADING DATABASE_RECORDS...</div>
+            } @else {
+            <div class="cyber-table-wrapper">
+                <table class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>USERNAME</th>
+                            <th>EMAIL</th>
+                            <th>ACCESS_LEVELS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (user of users(); track user.id) {
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                @for (role of user.roles; track $index) {
+                                <span class="role-badge">{{ role }}</span>
+                                }
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="4" style="text-align: center;">NO RECORDS FOUND</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+</div>
